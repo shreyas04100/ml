@@ -1,0 +1,20 @@
+import numpy as np, matplotlib.pyplot as plt
+
+np.random.seed(42)
+X=np.linspace(0,10,100)
+y=np.sin(X)+np.random.normal(scale=0.2,size=X.shape)
+X=X[:,None]
+
+def lwr(q,t):
+    w=np.exp(-np.sum((X-q)**2,1)/(2*t**2))
+    W=np.diag(w)
+    Xb=np.c_[np.ones_like(X),X]
+    th=np.linalg.inv(Xb.T@W@Xb)@Xb.T@W@y
+    return np.array([1,q])@th
+
+p=[lwr(x[0],0.5) for x in X]
+
+plt.scatter(X,y,label='Data Points',s=10)
+plt.plot(X,p,label='LWR Prediction',color='red',linewidth=2)
+plt.legend()
+plt.show()

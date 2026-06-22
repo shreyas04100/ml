@@ -1,0 +1,17 @@
+from sklearn.datasets import load_breast_cancer
+from sklearn.model_selection import train_test_split
+from sklearn.tree import DecisionTreeClassifier,plot_tree
+from sklearn.metrics import accuracy_score,classification_report
+import matplotlib.pyplot as plt
+
+X,y=load_breast_cancer(return_X_y=True)
+Xtr,Xte,ytr,yte=train_test_split(X,y,test_size=0.2,random_state=42)
+c=DecisionTreeClassifier(criterion='gini',max_depth=3,random_state=42).fit(Xtr,ytr)
+p=c.predict(Xte)
+print(f"Accuracy:{accuracy_score(yte,p):.2f}\n")
+print(classification_report(yte,p))
+n=Xte[0].reshape(1,-1)
+print("New Sample Predicted Class:",c.predict(n)[0])
+plt.figure(figsize=(20,10))
+plot_tree(c,filled=True,rounded=True)
+plt.show()
