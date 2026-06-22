@@ -1,0 +1,25 @@
+import pandas as pd
+import matplotlib.pyplot as plt
+from sklearn.datasets import load_iris
+from sklearn.preprocessing import StandardScaler
+from sklearn.decomposition import PCA
+
+iris = load_iris()
+X = StandardScaler().fit_transform(iris.data)
+
+X_pca = PCA(n_components=2).fit_transform(X)
+print(X_pca)
+
+df = pd.DataFrame(X_pca, columns=['PC1','PC2'])
+df['Target'] = iris.target
+
+plt.figure(figsize=(8,6))
+for i,c,l in zip(range(3),['r','g','b'],iris.target_names):
+    plt.scatter(df[df['Target']==i]['PC1'], df[df['Target']==i]['PC2'], c=c, label=l)
+
+plt.title("PCA of Iris Dataset")
+plt.xlabel("PC1")
+plt.ylabel("PC2")
+plt.legend()
+plt.grid()
+plt.show()
