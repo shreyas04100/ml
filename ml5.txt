@@ -1,0 +1,17 @@
+import numpy as np
+from sklearn.neighbors import KNeighborsClassifier
+
+np.random.seed(42)
+x = np.random.rand(100)
+
+X_train = x[:50].reshape(-1,1)
+y_train = np.where(x[:50] <= 0.5, 1, 2)
+X_test = x[50:].reshape(-1,1)
+
+print("k-NN Classification Results:")
+
+for k in [1,2,3,4,5,20,30]:
+    knn = KNeighborsClassifier(n_neighbors=k)
+    knn.fit(X_train, y_train)
+    print(f"\nk={k}")
+    print("Predicted Classes:", knn.predict(X_test))
